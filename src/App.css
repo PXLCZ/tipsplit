@@ -1,0 +1,480 @@
+.page {
+  min-height: 100svh;
+  background: #08090a;
+  display: flex;
+  justify-content: center;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100svh;
+  background: #0d0f10;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: max(24px, env(safe-area-inset-top)) 22px calc(34px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 481px) {
+  .app-shell {
+    margin: 24px 0;
+    min-height: calc(100svh - 48px);
+    border: 1px solid #23282c;
+    border-radius: 32px;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* header */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.app-title {
+  font-family: "Space Grotesk", sans-serif;
+  color: #eef1f3;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+
+.app-subtitle {
+  color: #6b757c;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.date-input {
+  background: #16191c;
+  border: 1px solid #262b30;
+  color: #c3cbd0;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  border-radius: 10px;
+  padding: 8px 9px;
+  outline: none;
+  color-scheme: dark;
+}
+
+/* generic card */
+
+.card {
+  background: #16191c;
+  border: 1px solid #21262a;
+  border-radius: 20px;
+  padding: 16px 16px 18px;
+}
+
+.card-label {
+  color: #8a949b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.card-hint {
+  color: #6b757c;
+  font-size: 12px;
+}
+
+.divider {
+  height: 1px;
+  background: #21262a;
+  margin: 0 -16px 14px;
+}
+
+/* crew rows */
+
+.crew-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.crew-row + .divider {
+  margin-top: 0;
+}
+
+.crew-row-name {
+  color: #eef1f3;
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+}
+
+.crew-row-sub {
+  color: #6b757c;
+  font-size: 12px;
+  display: block;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #0f1214;
+  border: 1px solid #262b30;
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.stepper-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: #c3cbd0;
+  font-size: 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.stepper-btn:hover {
+  background: #20262a;
+}
+
+.stepper-value {
+  font-family: "Space Grotesk", sans-serif;
+  color: #eef1f3;
+  font-size: 20px;
+  font-weight: 600;
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pool-row {
+  margin-top: 16px;
+  background: #0f1214;
+  border: 1px solid #262b30;
+  border-radius: 12px;
+  padding: 10px 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pool-row-label {
+  color: #8a949b;
+  font-size: 12.5px;
+}
+
+.pool-row-value {
+  font-family: "Space Grotesk", sans-serif;
+  color: #35d07f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* cash counted */
+
+.denom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.denom-label {
+  width: 52px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #c3cbd0;
+}
+
+.denom-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #0f1214;
+  border: 1px solid #262b30;
+  border-radius: 11px;
+  padding: 3px;
+}
+
+.denom-stepper-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #9aa4ab;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.denom-stepper-btn:hover {
+  background: #20262a;
+}
+
+.denom-input {
+  width: 40px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #eef1f3;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.denom-subtotal {
+  flex: 1;
+  text-align: right;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.divider-thin {
+  height: 1px;
+  background: #21262a;
+  margin: 12px -16px 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+}
+
+.total-row-label {
+  color: #eef1f3;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.total-row-value {
+  font-family: "Space Grotesk", sans-serif;
+  color: #eef1f3;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* results */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-card {
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.result-card--bartender {
+  background: linear-gradient(160deg, #12241b, #101a15);
+  border: 1px solid #1f4a35;
+}
+
+.result-card--porter {
+  background: #16191c;
+  border: 1px solid #21262a;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.result-title--bartender {
+  color: #7fe0ab;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.result-title--porter {
+  color: #c3cbd0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.result-fair {
+  color: #5f6d66;
+  font-size: 12px;
+}
+
+.result-value {
+  font-family: "Space Grotesk", sans-serif;
+  color: #eef1f3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-value--bartender {
+  font-size: 38px;
+}
+
+.result-value--porter {
+  font-size: 32px;
+}
+
+.pile-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pile-count-chip {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  min-width: 32px;
+  text-align: center;
+}
+
+.pile-count-chip--bartender {
+  background: #0e1b13;
+  color: #7fe0ab;
+  border: 1px solid #1f4a35;
+}
+
+.pile-count-chip--porter {
+  background: #1e2429;
+  color: #aeb8bf;
+  border: 1px solid #2a3138;
+}
+
+.bill-chip {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+
+.bill-chip--bartender {
+  background: rgba(53, 208, 127, 0.12);
+  color: #8fe7b8;
+  border: 1px solid rgba(53, 208, 127, 0.25);
+}
+
+.bill-chip--porter {
+  background: #1e2429;
+  color: #aeb8bf;
+  border: 1px solid #2a3138;
+}
+
+.short-label {
+  color: #e0b483;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.result-note {
+  color: #5f6d66;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.broken-banner {
+  background: #0f1720;
+  border: 1px solid #24384a;
+  border-radius: 14px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.broken-banner-label {
+  color: #79b3e0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.broken-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.blue-chip {
+  background: rgba(121, 179, 224, 0.12);
+  color: #9cc8ea;
+  border: 1px solid rgba(121, 179, 224, 0.28);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+
+.remainder-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a1614;
+  border: 1px solid #3a2e22;
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+
+.remainder-label {
+  color: #e0b483;
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+}
+
+.remainder-note {
+  color: #8a7355;
+  font-size: 11.5px;
+  display: block;
+}
+
+.remainder-value {
+  font-family: "Space Grotesk", sans-serif;
+  color: #e0b483;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* notes */
+
+.notes-textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: none;
+  background: #0f1214;
+  border: 1px solid #262b30;
+  border-radius: 12px;
+  color: #dfe4e7;
+  font-family: "Manrope", sans-serif;
+  font-size: 13.5px;
+  padding: 11px 12px;
+  outline: none;
+}
